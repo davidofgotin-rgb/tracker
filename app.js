@@ -12,10 +12,11 @@ const merge = (a, b) => { for (const k of Object.keys(b)) { if (BAD.test(k)) con
 const fail = (code, message) => Object.assign(new Error(message || code), { code });
 
 // ---- storage on the phone
+const STORES = ['docs', 'queue', 'kv', 'photos'];
 let conn = null;
 const openDb = () => conn ||= new Promise((ok, no) => {
-  const r = indexedDB.open('life-tracker', 1);
-  r.onupgradeneeded = () => { r.result.createObjectStore('docs'); r.result.createObjectStore('queue'); r.result.createObjectStore('kv'); };
+  const r = indexedDB.open('life-tracker', 2);
+  r.onupgradeneeded = () => { for (const n of STORES) if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n); };
   r.onsuccess = () => { r.result.onclose = r.result.onversionchange = () => { try { r.result.close(); } catch {} conn = null; }; ok(r.result); };
   r.onerror = () => { conn = null; no(r.error); };
 });
@@ -24,7 +25,7 @@ async function tx(mode, fn, again) {
   try {
     const d = await openDb();
     return await new Promise((ok, no) => {
-      const t = d.transaction(['docs', 'queue', 'kv'], mode); let out;
+      const t = d.transaction(STORES, mode); let out;
       t.oncomplete = () => ok(typeof out == 'function' ? out() : out);
       t.onerror = t.onabort = () => no(t.error || new Error('storage'));
       out = fn(n => t.objectStore(n));
@@ -89,7 +90,43 @@ const mcp = { watchTool(server, tool, args, f) {
   watchers.push(w); ready.then(() => { tell(w, true); if (!kv.live?.[w.k]) soon(50); });
   return () => { watchers = watchers.filter(x => x != w); };
 } };
-window.claude = { use: async n => { if (n == 'db') { await ready; return db; } return n == 'mcp' ? mcp : null; } };
+
+// ---- photos: kept on the phone, and copied to a private sheet of their own once the script can store them
+const keepKv = o => { Object.assign(kv, o); return tx('readwrite', s => { for (const k in o) s('kv').put(o[k], k); }); };
+const local = id => tx('readonly', s => { const q = s('photos').get(id); return () => q.result || null; });
+const asking = new Map();
+const photos = {
+  state: () => ({ on: !!kv.phOn, waiting: (kv.phq || []).length }),
+  put: d => turn(async () => {
+    await loaded; if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d)) throw fail('invalid_argument');
+    const t = new Date(), p = n => String(n).padStart(2, '0'), id = `p${t.getFullYear()}${p(t.getMonth() + 1)}${p(t.getDate())}${Math.random().toString(36).slice(2, 10).padEnd(8, '0')}`, phq = [...(kv.phq || []), id];
+    await tx('readwrite', s => { s('photos').put(d, id); s('kv').put(phq, 'phq'); }); kv.phq = phq; soon(1500); return id;
+  }),
+  get: async id => {
+    await loaded; const d = await local(id); if (d || !kv.phOn || !kv.conf) return d;
+    if (!asking.has(id)) asking.set(id, ask(kv.conf, { ph: { t: 'get', id } }).then(async r => { if (!r.d) return null; await tx('readwrite', s => { s('photos').put(r.d, id); }); return r.d; }).finally(() => asking.delete(id)));
+    return asking.get(id);
+  },
+  // a removed photo is really deleted a day later, so Undo always works
+  drop: id => turn(async () => { await loaded; await keepKv({ pht: { ...(kv.pht || {}), [id]: Date.now() } }); }),
+  keep: id => turn(async () => { await loaded; const t = { ...(kv.pht || {}) }; delete t[id]; await keepKv({ pht: t }); })
+};
+let phBusy = false;
+async function photoSync() {
+  if (phBusy || !kv.conf) return; phBusy = true;
+  try {
+    for (const [id, at] of Object.entries(kv.pht || {})) if (Date.now() - at > 864e5) {
+      const up = !(kv.phq || []).includes(id); if (up) { if (!kv.phOn) continue; if ((await ask(kv.conf, { ph: { t: 'del', id } })).del !== id) continue; }
+      await turn(async () => { if (!kv.pht?.[id]) return; const pht = { ...kv.pht }, phq = (kv.phq || []).filter(x => x != id); delete pht[id]; await tx('readwrite', s => { s('photos').delete(id); s('kv').put(pht, 'pht'); s('kv').put(phq, 'phq'); }); Object.assign(kv, { pht, phq }); });
+    }
+    if (kv.phOn) for (const id of [...(kv.phq || [])]) {
+      if (kv.pht?.[id]) continue;
+      const d = await local(id); if (d && (await ask(kv.conf, { ph: { t: 'put', id, d } })).put !== id) break;
+      await turn(() => keepKv({ phq: (kv.phq || []).filter(x => x != id) }));
+    }
+  } catch {} finally { phBusy = false; }
+}
+window.claude = { photos, use: async n => { if (n == 'db') { await ready; return db; } return n == 'mcp' ? mcp : null; } };
 
 // ---- sync
 let timer, busy = false, more = false, lastErr = '', fresh = 0, tries = 0;
@@ -113,9 +150,9 @@ async function sync(conf0) {
     await lock;
     const sent = queue.slice(0, 200), stale = Date.now() - fresh > 3e5;
     const body = { ops: sent.map(({ p, t, d }) => ({ p, t, d })), h: conf0 ? '' : kv.hash || '' };
-    if (stale || conf0 || watchers.some(x => !kv.live?.[x.k])) {
+    if (stale || conf0 || sent.some(o => o.d?.kind == 'event') || watchers.some(x => !kv.live?.[x.k])) {
       const at = n => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.toISOString(); };
-      body.cal = { from: at(-21), to: at(31) };
+      body.cal = { from: at(-70), to: at(150) };
       body.ranges = [...new Set(watchers.filter(x => x.range).map(x => x.range))];
     }
     const r = await ask(conf, body);
@@ -137,7 +174,7 @@ async function sync(conf0) {
         for (const [p, d] of next) if (JSON.stringify(docs.get(p)) !== JSON.stringify(d)) { put.push([p, d]); changed.add(colOf(p)); }
         for (const p of docs.keys()) if (!next.has(p)) { del.push(p); changed.add(colOf(p)); }
       }
-      const kvNew = { live, synced: now, hash: r.h, bad: r.bad || [], ...(conf0 ? { conf: conf0 } : {}) };
+      const kvNew = { live, synced: now, phOn: !!r.ph, hash: r.h, bad: r.bad || [], ...(conf0 ? { conf: conf0 } : {}) };
       await tx('readwrite', s => {
         for (const [p, d] of put) s('docs').put(d, p); for (const p of del) s('docs').delete(p);
         for (const o of sent) if (!kept.has(o)) s('queue').delete(o.n); for (const k in kvNew) s('kv').put(kvNew[k], k);
@@ -147,7 +184,7 @@ async function sync(conf0) {
       if (changed.size) emit(changed);
       for (const x of watchers) if (up.includes(x.k)) tell(x);
     });
-    lastErr = ''; tries = 0; for (const x of watchers) if (!kv.live?.[x.k]) tell(x);
+    lastErr = ''; tries = 0; photoSync(); for (const x of watchers) if (!kv.live?.[x.k]) tell(x);
   } catch (e) {
     if (conf0) throw e;
     lastErr = e?.code || (navigator.onLine === false ? 'offline' : 'net'); tries++;
