@@ -1017,7 +1017,7 @@ return`<section class="card soc"><h2>${E(e.platform)}</h2><p class="mut">${/^htt
 const socBlock=a=>{const l=socials().filter(e=>e.account==a).sort((x,y)=>x.platform<y.platform?1:-1);return l.length?`<div class="cols one socs">${l.map(socCard).join('')}</div>`:''};
 // ---- phone use, from the iPhone's own Screen Time page
 // screen time comes in as days/<date>.phone, sent by the iPhone shortcut: "app|website|minutes;..."
-const PHX={},PHN={InCallService:'Phone'},PHO=/^(EyeReliefUI|User Authentication|AuthenticationServicesUI|ServicesPaymentAngel|BusinessActionSheet|ScreenTimeUnlock|SpringBoard)$/;
+const PHX={},PHN={InCallService:'Phone'},PHO=/^(EyeReliefUI|User Authentication|AuthenticationServicesUI|ServicesPaymentAngel|BusinessActionSheet|ScreenTimeUnlock|SpringBoard|GameOverlayUI|AppProtectionUIHost|CoreServicesUIAgent|Accessibility|Mobile Service|Setup|Screenshots)$/;
 // minutes can be written 14.88 or 14,88 or 1,234.5, depending on the phone's region
 const phNum=t=>{t=t.replace(/[^\d.,]/g,'');const m=t.match(/^(.*)[.,](\d{1,2})$/);return+(m?m[1].replace(/\D/g,'')+'.'+m[2]:t.replace(/\D/g,''))||0};
 const phDay=d=>{const r=S.days[d]?.phone;if(typeof r!='string'||!r)return null;if(PHX[d]?.r===r)return PHX[d];const a={};for(const l of r.split(';')){const q=l.split('|').map(x=>x.replace(/\p{C}/gu,'').trim());if(q.length!=3||!q[0]||PHO.test(q[0]))continue;const n=PHN[q[0]]||q[0],m=phNum(q[2]);if(m)a[n]=(a[n]||0)+m}const t=Object.values(a).reduce((x,y)=>x+y,0);return PHX[d]={r,a,t:Math.min(t,1440)}};
