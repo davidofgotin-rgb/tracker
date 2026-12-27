@@ -126,7 +126,7 @@ async function photoSync() {
     }
   } catch {} finally { phBusy = false; }
 }
-window.claude = { photos, use: async n => { if (n == 'db') { await ready; return db; } return n == 'mcp' ? mcp : null; } };
+window.claude = { photos, setupCode: () => kv.conf ? kv.conf.url + '#' + kv.conf.key : '', use: async n => { if (n == 'db') { await ready; return db; } return n == 'mcp' ? mcp : null; } };
 
 // ---- sync
 let timer, busy = false, more = false, lastErr = '', fresh = 0, tries = 0;
