@@ -202,7 +202,7 @@ const WHY = { key: 'That code was not accepted. Copy it again from the Setup tab
 function connect(again) {
   const inp = el('textarea', { id: 'ol-code', rows: '3', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Setup code', placeholder: 'Paste your setup code' });
   const msg = el('p', { role: 'status', class: 'mut' }), btn = el('button', { class: 'btn', type: 'submit' }, 'Connect');
-  const f = el('form', { id: 'ol-form', novalidate: '' }, el('img', { src: 'bars-192.png', alt: '', width: '96', height: '96' }), el('h1', {}, again ? 'Connect again' : 'Your tracker'),
+  const f = el('form', { id: 'ol-form', novalidate: '' }, el('img', { src: 'vinyl-192.png', alt: '', width: '96', height: '96' }), el('h1', {}, again ? 'Connect again' : 'Your tracker'),
     el('p', { class: 'mut' }, 'Paste the setup code from the Setup tab of your sheet. You only do this once.'), inp, btn, msg);
   if (again) f.append(el('button', { type: 'button', class: 'lnk', on: ['click', () => box.remove()] }, 'Cancel'));
   const box = el('div', { id: 'ol-setup' }, f);
@@ -210,7 +210,7 @@ function connect(again) {
     e.preventDefault(); e.stopPropagation(); const conf = parseCode(inp.value);
     if (!conf) { msg.textContent = 'That does not look like the setup code. It starts with https://script.google.com and has a # in it.'; return; }
     btn.disabled = true; msg.textContent = 'Getting your data. This can take half a minute.';
-    try { while (busy) await new Promise(r => setTimeout(r, 200)); await sync(conf); if (!docs.size) throw fail('empty'); box.remove(); start(); }
+    try { while (busy) await new Promise(r => setTimeout(r, 200)); await sync(conf); if (!docs.size) throw fail('empty'); if (!again) try { localStorage.setItem('ico', 'vinyl'); } catch {} box.remove(); start(); }
     catch (x) { msg.textContent = WHY[x?.code] || (navigator.onLine === false ? WHY.offline : WHY.net); btn.disabled = false; }
   });
   document.body.append(box);
