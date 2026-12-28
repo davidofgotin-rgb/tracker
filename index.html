@@ -414,7 +414,7 @@ body:has(#mk:not([hidden])) #nav{visibility:hidden}body:has(#mk:not([hidden])){p
 .vday{position:absolute;inset:0 0 auto;height:150px;font:400 150px/1 var(--an);white-space:nowrap;letter-spacing:-.005em;pointer-events:none}.vday span{position:absolute;left:50%;top:0;translate:-50% 0;transform-origin:50% 0;background:linear-gradient(#fff6ea 8%,#ffd2a2 52%,#e2566a 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .vin .dr{position:absolute;left:50%;bottom:0;width:var(--D)!important;height:var(--D)!important;margin-left:calc(var(--D)/-2)}.vin .dr::after,.vin .dr.burst::before{display:none!important}.vin .dr::before{inset:12% 4% -9%!important;background:#000!important;filter:blur(26px);opacity:.75}
 #vr{position:absolute;left:-10%;top:-10%;width:120%;height:120%;touch-action:pan-y;cursor:grab}.vflat #vr{display:none}.vflat .dr .mini{position:absolute;inset:0;width:100%;height:100%}
-.vin .dr,.vday,.vin .dr .m{will-change:transform}#vr,#vw{transform:translateZ(0)}.vin .dr .m{pointer-events:none;text-shadow:0 1px 10px #3a0a1c99,0 0 2px #3a0a1c80}.vin .dr .m strong{font:400 calc(var(--D)*.175)/1 var(--an)!important;letter-spacing:0;text-shadow:inherit}.vin .dr .m span{font-size:14px;font-weight:700;margin-top:-1px;color:inherit}
+.vin .dr,.vin .dr .m{will-change:transform}#vr,#vw{transform:translateZ(0)}.vin .dr .m{pointer-events:none;text-shadow:0 1px 10px #3a0a1c99,0 0 2px #3a0a1c80}.vin .dr .m strong{font:400 calc(var(--D)*.175)/1 var(--an)!important;letter-spacing:0;text-shadow:inherit}.vin .dr .m span{font-size:14px;font-weight:700;margin-top:-1px;color:inherit}
 .vin .sd{position:absolute;bottom:-8px;z-index:2;min-width:78px;min-height:64px}.vin #sd-k{left:8px}.vin #sd-m{right:8px}.vin .sd b{font:400 28px/1.1 var(--an);letter-spacing:0}.vin .sd small{color:#d9c1b4;margin:0}.vin .sd i{display:none}
 .vin .nx{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:0;justify-items:center;width:100%;max-width:560px;height:60px;padding:0;margin:22px auto 0;font-size:17px;font-weight:700;color:#3a0d18;background:radial-gradient(120% 200% at 20% 0,#fff8ea,#f7dcb8);border-radius:13px;-webkit-mask:radial-gradient(circle 9px at calc(100% - 124px) 0,transparent 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 124px) 100%,transparent 97%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 9px at calc(100% - 124px) 0,transparent 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 124px) 100%,transparent 97%,#000) 0 100%/100% 51% no-repeat}
 .vin .nx::after{content:"";position:absolute;right:123px;top:14px;bottom:14px;border-left:2px dashed #3a0d1859}.vin .nx span{max-width:calc(100% - 28px)}.vin .nx em{font:400 24px/1 var(--an);color:#b81f3d}.vin .nx em.lg{font-size:18px}
@@ -434,12 +434,14 @@ body:has(#mk:not([hidden])) #nav{visibility:hidden}body:has(#mk:not([hidden])){p
 .vin :is(input,select,textarea){background-color:#0f090a}.accs h2{justify-content:center!important;text-align:center}
 .vin .hero2{height:calc(var(--D) + 50px)}.vin .tv{margin:14px auto 12px!important}.vin .hbt:not(.wkh){min-height:86px;padding-block:6px}.vin .dots{row-gap:10px}
 @media(min-width:493px){.vin .hero2{width:460px;margin-inline:auto;overflow:visible}}
+.vin :is(header,main,#nav,#ol,#vw){transition:opacity .5s ease-out}.vin .hero2{transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+.boot :is(header,main,#nav,#ol,#vw){opacity:0!important;transition:none!important}.boot .hero2{scale:.965;transition:none!important}
 /* offline app */
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 #ol{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;color:var(--soft);font-size:14px;text-align:center;padding:0 16px 22px}#ol[hidden]{display:none}#ol .lnk{font-size:14px;padding:0 6px;min-height:44px}
 #ol-setup{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
 #ol-setup form{display:grid;gap:16px;width:100%;max-width:400px;text-align:center;justify-items:center}#ol-setup img{border-radius:24px;box-shadow:0 0 44px #8f6cff59}#ol-setup textarea{width:100%;font-size:16px;text-align:center;word-break:break-all}#ol-setup .btn{width:100%;min-height:52px}#ol-setup .btn:disabled{opacity:.6}
-</style></head><body>
+</style><script>try{if((localStorage.getItem('accent')||(localStorage.getItem('ico')=='vinyl'?'vinyl':''))=='vinyl')document.documentElement.classList.add('vin','boot')}catch{}</script></head><body>
 <div id="sky"><svg aria-hidden="true"><defs><linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="4" y1="40" x2="40" y2="4"><stop stop-color="var(--c3d)"/><stop offset="1" stop-color="var(--c1)"/></linearGradient><linearGradient id="gv" gradientUnits="userSpaceOnUse" x1="100" y1="6" x2="100" y2="194"><stop stop-color="#a98bff"/><stop offset="1" stop-color="var(--c1)"/></linearGradient></defs></svg></div>
 <header><div class="w"><div class="top" id="top"><h1 id="h">Life tracker</h1><div class="step" id="step"></div><p id="sub">Opening your data</p><div class="step" id="step2"></div><div class="step" id="step3"></div></div>
 <div id="strip"></div></div></header>
@@ -568,8 +570,10 @@ const dk=x=>x.due||x.label||'9'+heat(x),byDue=(a,b)=>dk(a)<dk(b)?-1:1;
 const sleep=x=>{if(!x?.bed||!x?.wake)return null;const h=x.health;if(num(h?.slept)!=null&&h.bed==x.bed&&h.wake==x.wake)return h.slept;const m=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};return((m(x.wake)-m(x.bed)+1440)%1440)/60};
 const looks=x=>catOf('looks')[3].includes(x.area),everyTxt=n=>n%7?`every ${n} days`:n==7?'every week':`every ${n/7} weeks`;
 const careRow=t=>{const T=today(),l=doneLog(t).sort().at(-1),n=okDate(t.due)?gap(T,t.due):null,ago=l?gap(l,T):null,e=+t.every;return`<div class="row">${tick('task',t.id,0,t.title)}<div class="t"><b>${E(t.title)}</b><small>${l?`Last done ${ago==0?'today':ago==1?'yesterday':ago+' days ago'}, `:''}${l?everyTxt(e):everyTxt(e).replace('e','E')}</small>${l?`<div class="bar" style="margin:6px 0 2px"><i style="width:${Math.max(0,Math.min(100,ago/e*100))}%"></i></div>`:''}${t.notes?`<small>${E(t.notes)}</small>`:''}</div><b class="tm${n!=null&&n<=0?' late':''}">${n==null?'':n<0?'Overdue':n==0?'Today':n==1?'Tomorrow':n<7?n+' days':F(t.due,{day:'numeric',month:'short'})}</b>${edit('tasks',t.id,t.title)}</div>`};
-// a habit can open into steps; the main tick counts the day on its own
-const stepsOf=h=>[...new Set(String(h.steps||'').split('\n').map(x=>x.trim()).filter(Boolean))],sk=x=>x.toLowerCase(),sdid=(d,id,x)=>!!S.days[d]?.sub?.[id]?.[sk(x)];
+// a habit can open into steps
+const stepsOf=h=>[...new Set(String(h.steps||'').split('\n').map(x=>x.trim()).filter(Boolean))],sk=x=>x.toLowerCase(),sdid=(d,id,x)=>{const y=S.days[d]?.sub?.[id];return y&&Object.keys(y).length?!!y[sk(x)]:did(d,id)};
+// ticking a habit ticks all its steps, and ticking the last step ticks the habit
+const subs=(d,id,f)=>{const l=stepsOf(S.habits[id]||{});return l.length?{sub:{[id]:Object.fromEntries(l.map(x=>[sk(x),f(x)]))}}:{}};
 // days in a row up to d; an unticked d itself and paused days do not break it
 const streak=(f,d,h)=>{let n=f(d)?1:0;for(let i=1;i<3000;i++){const x=add(d,-i);if(f(x))n++;else if(!(h?rest(h,x):paused(x)))break}return n};
 const run=n=>n>1?`<span class="run">${n} days in a row</span>`:'';
@@ -679,7 +683,7 @@ float ed=smoothstep(1.+w,1.-w,r2)*(1.-al);vec3 ec=mix(vec3(.05,.03,.03),vec3(.6,
 float ro2=max(0.,r-1.);vec3 gl=mix(mix(vec3(.95,.3,.35),vec3(1.,.5,.25),P),vec3(1.,.68,.25),G)*exp(-ro2*17.)*(.1+.42*P+.55*G+.5*F)*(1.-al)*smoothstep(1.18,1.02,r);
 gl_FragColor=vec4(c*al+ec*ed+gl*(1.-ed),max(al,ed));}`;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,MX=24,M={A:0,v:.5,K:[0,.16],L:Array(MX).fill(0),to:Array(MX).fill(0),n:1,P:0,Pt:0,G:0,Gt:0,F:0};
-let rec,wall,last=0,fr=0,run=0,grab=null,key='',on=[],timers=[],parts=[],party=false,flat=false,Q=1,slow=0,cnt=0,was=0,held=false,lit=[-1,-1],sh=false,px=new Uint8Array(MX*4),hit=0;
+let rec,wall,last=0,fr=0,run=0,grab=null,key='',on=[],timers=[],parts=[],party=false,flat=false,Q=1,slow=0,cnt=0,was=0,held=false,lit=[-1,-1],sh=false,dx=0,dy=0,px=new Uint8Array(MX*4),hit=0;
 // A canvas and its program. iPhones throw the picture away when the app sits in the background, so it can be built again.
 const mk=(id,fs,alpha)=>{const cv=document.createElement('canvas');cv.id=id;cv.setAttribute('aria-hidden','true');const o={cv,g:null,U:{},ok:false};const build=()=>{const g=o.g||=cv.getContext('webgl',{alpha,premultipliedAlpha:true,antialias:false});if(!g)return;o.U={};const pr=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,fs]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);g.attachShader(pr,h)}g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS)){if(!g.isContextLost())console.warn('record',g.getProgramInfoLog(pr));return}
 g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);if(alpha){g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const[a,b]of[[g.TEXTURE_MIN_FILTER,g.NEAREST],[g.TEXTURE_MAG_FILTER,g.NEAREST],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,a,b)}o.pr=pr;o.ok=true};
@@ -689,19 +693,22 @@ const leather=()=>{const H=document.documentElement;if(H.style.getPropertyValue(
 const hgt=new Float32Array(n*n);for(let j=0;j<n;j++)for(let i=0;i<n;i++)hgt[j*n+i]=f(i,j);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const h=hgt[j*n+i],l=h-hgt[((j-1+n)%n)*n+i],p=(j*n+i)*4,v=l*190+(h-.8)*30;im.data[p]=im.data[p+1]=im.data[p+2]=v>0?255:0;im.data[p+3]=Math.min(58,Math.abs(v))}x.putImageData(im,0,0);H.style.setProperty('--lea','none');c.toBlob(b=>b&&H.style.setProperty('--lea',`url(${URL.createObjectURL(b)})`))};
 const size=()=>{const c=rec.cv,d=Math.min(devicePixelRatio||1,2)*Q,w=Math.round(c.clientWidth*d);if(w&&c.width!=w)c.width=c.height=w;const W=Math.round(innerWidth*.4),h=Math.round(innerHeight*.4);if(wall.cv.width!=W||wall.cv.height!=h){wall.cv.width=W;wall.cv.height=h}
 const s=document.querySelector('.vday span');if(s){s.style.transform='';const k=Math.min(1.1,(innerWidth>492?460:innerWidth-22)/s.offsetWidth);s.style.transform=`scale(${k},${k<.8?Math.min(1,k*1.35):1})`}};
+let shownUp=false;const show=()=>{if(shownUp)return;shownUp=true;document.documentElement.classList.remove('boot')};
+// wait for the letters and two drawn frames, but never for long
+const opening=()=>{if(shownUp||opening.on)return;opening.on=true;const F=document.fonts;Promise.race([Promise.all([F?.load('100px Anton'),F?.load('400 16px Archivo'),F?.load('700 16px Archivo')]).catch(()=>{}),new Promise(k=>setTimeout(k,900))]).then(()=>{if($('dr')&&VIN()){size();fr=0;go()}requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(show)))})};setTimeout(show,2500);
 const seen=()=>VIN()&&!document.hidden&&rec?.cv.isConnected&&scrollY<560;
 const go=()=>{if(!run&&seen()){last=0;run=requestAnimationFrame(loop)}};
 const loop=t=>{run=0;if(!seen())return;const dt=last?Math.min(.05,(t-last)/1000):.016;last=t;const s=t/1000;fr++;
 // a phone in low power mode draws 30 a second whatever we do, so sharpness stays down only if that helped
 if(dt<.05&&fr>20){slow+=dt;if(++cnt==40){const av=slow/40;slow=cnt=0;if(av>.0205&&!held){if(was&&av>was*.93){Q/=.8;held=true;size()}else if(Q>.6){was=av;Q*=.8;size()}}}}let busy=!!grab||parts.length>0||M.F>.02;
-M.v+=((still?0:.5)+(M.G>.5&&!still?.6:0)-M.v)*Math.min(1,dt*1.1);if(!grab)M.A-=M.v*dt;
+M.v+=((still?0:.3)+(M.G>.5&&!still?.6:0)-M.v)*Math.min(1,dt*1.1);if(!grab)M.A-=M.v*dt;
 // a groove runs to its end and stays shut: without the first test a finished one keeps reopening at the top
 for(let i=0;i<MX;i++){const a=M.L[i],b=M.to[i];if(a==b)continue;busy=true;M.L[i]=still?b:b>a?Math.min(b,a+dt*1.25):Math.max(b,a-dt*2.6)}
 const cut=on.every((v,i)=>M.L[i]==(v?1:0)),gt=M.Gt&&cut?1:0;if(M.G!=gt){busy=true;if(gt&&!M.G&&party){party=false;gold()}M.G=gt>M.G?Math.min(1,M.G+dt*(still?9:.62)):Math.max(0,M.G-dt*1.8)}
 if(Math.abs(M.Pt-M.P)>.002){busy=true;M.P+=(M.Pt-M.P)*Math.min(1,dt*(still?60:2.4))}else M.P=M.Pt;M.F*=Math.exp(-dt*3);
-const w=tl?.3:1,tx=grab?grab.tx:(tl?tl[0]:0)+(still?0:Math.sin(s*.7)*.07*w),ty=grab?grab.ty:.16+(tl?tl[1]:0)+(still?0:Math.cos(s*.53)*.05*w),q=Math.min(1,dt*(tl?13:7));M.K[0]+=(tx-M.K[0])*q;M.K[1]+=(ty-M.K[1])*q;
+const w=.4,tx=grab?grab.tx:(tl?tl[0]:0)+(still?0:Math.sin(s*.7)*.07*w),ty=grab?grab.ty:.16+(tl?tl[1]:0)+(still?0:Math.cos(s*.53)*.05*w),q=Math.min(1,dt*(grab?9:4));M.K[0]+=(tx-M.K[0])*q;M.K[1]+=(ty-M.K[1])*q;
 if(rec.ok){const g=rec.g;g.uniform1f(rec.u('T'),s%1000);g.uniform1f(rec.u('GN'),M.n);g.uniform1f(rec.u('A'),M.A%(Math.PI*2));g.uniform1f(rec.u('F'),M.F);g.uniform2f(rec.u('K'),M.K[0],M.K[1]);M.L.forEach((v,i)=>{const q=Math.round(v*65535);px[i*4]=q>>8;px[i*4+1]=q&255});g.texImage2D(g.TEXTURE_2D,0,g.RGBA,MX,1,0,g.RGBA,g.UNSIGNED_BYTE,px);rec.draw()}
-if(tl||sh){const x=tl?tl[0]:0,y=tl?tl[1]:0;sh=!!tl;$('dr').style.transform=`translate3d(${(x*30).toFixed(1)}px,${(-y*22).toFixed(1)}px,0)`;const v=document.querySelector('.vday');if(v)v.style.transform=`translate3d(${(-x*16).toFixed(1)}px,${(y*10).toFixed(1)}px,0)`}
+if(tl||sh){const x=tl?tl[0]:0,y=tl?tl[1]:0;sh=!!tl;dx+=(x*28-dx)*q;dy+=(-y*28-dy)*q;$('dr').style.transform=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0)`}
 const m=document.querySelector('.dr .m');if(m)m.style.transform=`perspective(${rec.cv.clientWidth*1.9}px) rotateX(${-M.K[1]*50}deg) rotateY(${M.K[0]*50}deg)`;
 if(fr<4||Math.abs(M.P-lit[0])+Math.abs(M.G-lit[1])>.02||lit[0]!=M.P&&M.P==M.Pt){lit=[M.P,M.G];paintWall(s)}if(parts.length)sparks(dt);if(still&&!busy&&fr>30)return;run=requestAnimationFrame(loop)};
 const paintWall=s=>{if(wall.ok){wall.g.uniform1f(wall.u('T'),s%1000);wall.draw()}};
@@ -710,7 +717,7 @@ const sparks=dt=>{if(!fxc){fxc=document.createElement('canvas');fxc.id='vfx';fxc
 // the record hangs still in the room while the phone turns around it, and slowly settles to however you hold it
 let tl=null,home=null,asked=false,hearing=false;const RD=Math.PI/180;
 const turn=e=>{if(e.beta==null||e.gamma==null||!seen())return;const a=(e.alpha||0)*RD,b=e.beta*RD,c=e.gamma*RD,cA=Math.cos(a),sA=Math.sin(a),cB=Math.cos(b),sB=Math.sin(b),cG=Math.cos(c),sG=Math.sin(c),X=[cA*cG-sA*sB*sG,cG*sA+cA*sB*sG,-cB*sG],Y=[-cB*sA,cA*cB,sB],Z=[cA*sG+cG*sA*sB,sA*sG-cA*cG*sB,cB*cG],dt=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
-if(!home||dt(home,Z)<.6)home=Z;home=home.map((v,i)=>v+(Z[i]-v)*.012);const n=Math.hypot(...home);home=home.map(v=>v/n);const lim=v=>Math.max(-.42,Math.min(.42,v*1.5));tl=[lim(dt(home,X)),lim(dt(home,Y))]};
+if(!home||dt(home,Z)<.6)home=Z;home=home.map((v,i)=>v+(Z[i]-v)*.012);const n=Math.hypot(...home);home=home.map(v=>v/n);const lim=v=>Math.max(-.09,Math.min(.09,v*.3));tl=[lim(dt(home,X)),lim(dt(home,Y))]};
 const hear=on=>{if(on==hearing)return;hearing=on;tl=home=null;(on?addEventListener:removeEventListener)('deviceorientation',turn)};
 // iPhones only allow this after a tap, and ask you once
 const tiltAsk=()=>{if(!vtilt||still||!VIN()||asked||!window.DeviceOrientationEvent)return;asked=true;const q=DeviceOrientationEvent.requestPermission;if(!q)return hear(true);q.call(DeviceOrientationEvent).then(r=>{if(r=='granted')hear(true);else{vtilt=false;keepTilt();if(view=='overview')draw(true);toast('Motion is off. Turn it on under Look, in Stats.')}},()=>{asked=false})};
@@ -724,10 +731,10 @@ const at=e=>{const r=$('dr').getBoundingClientRect(),x=(e.clientX-r.x-r.width/2)
 const touch=c=>{c.addEventListener('pointerdown',e=>{const[a,x,y]=at(e);if(Math.hypot(x,y)>1.05)return;try{c.setPointerCapture(e.pointerId)}catch{}grab={a,t:e.timeStamp,tx:x*.24,ty:.1-y*.24};M.v=0;go()});c.addEventListener('pointermove',e=>{if(!grab)return;const[a,x,y]=at(e);let d=a-grab.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;const dt=Math.max(4,e.timeStamp-grab.t)/1000;M.A-=d;M.v=M.v*.6+.4*Math.max(-24,Math.min(24,d/dt));grab={a,t:e.timeStamp,tx:x*.24,ty:.1-y*.24}});for(const t of['pointerup','pointercancel','lostpointercapture'])c.addEventListener(t,()=>grab=null)};
 document.addEventListener('click',()=>{wake();tiltAsk()},true);addEventListener('scroll',go,{passive:true});document.addEventListener('visibilitychange',()=>{fr=0;go()});addEventListener('pageshow',()=>{fr=0;go()});addEventListener('resize',()=>{if(VIN()&&rec){size();fr=0;go()}});
 // called after every redraw of the page: the same record goes back in, and only what changed moves
-return{note,tilt(on){vtilt=on;keepTilt();asked=false;if(on)tiltAsk();else hear(false)},spot:()=>({getBoundingClientRect(){const r=$('dr').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2-r.width/2*(.405+.565*(M.n-1-hit+.5)/M.n),width:0,height:0}}}),state:()=>({L:[...M.L],n:M.n,G:M.G,P:M.P,run:!!run,ok:!!rec?.ok}),mount(){const H=document.documentElement;H.classList.toggle('tdy',VIN()&&view=='today'&&ready());if(!VIN()){wall?.cv.remove();return}leather();if(!rec){rec=mk('vr',FR,true);wall=mk('vw',FW,false);touch(rec.cv);flat=!rec.g}H.classList.toggle('vflat',flat);if(!wall.cv.isConnected&&wall.g)$('sky').append(wall.cv);
+return{note,tilt(on){vtilt=on;keepTilt();asked=false;if(on)tiltAsk();else hear(false)},spot:()=>({getBoundingClientRect(){const r=$('dr').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2-r.width/2*(.405+.565*(M.n-1-hit+.5)/M.n),width:0,height:0}}}),state:()=>({L:[...M.L],n:M.n,G:M.G,P:M.P,run:!!run,ok:!!rec?.ok}),mount(){const H=document.documentElement;H.classList.toggle('tdy',VIN()&&view=='today'&&ready());if(!VIN()){wall?.cv.remove();show();return}leather();if(ready()||dead)opening();if(!rec){rec=mk('vr',FR,true);wall=mk('vw',FW,false);touch(rec.cv);flat=!rec.g}H.classList.toggle('vflat',flat);if(!wall.cv.isConnected&&wall.g)$('sky').append(wall.cv);
 const dr=$('dr');if(!dr){size();paintWall(performance.now()/1000);return}dr.prepend(rec.cv);if(flat)dr.insertAdjacentHTML('afterbegin',vmini(+dr.dataset.of?dr.dataset.n/dr.dataset.of:0));size();document.fonts?.ready.then(()=>{if(dr.isConnected&&VIN())size()});
-const o=(dr.dataset.on||'').split(',').filter(Boolean).slice(0,MX).map(Number),n=o.length,d=day()+'|'+n,k=o.filter(Boolean).length,first=!key;M.Pt=n?k/n:0;M.Gt=n&&k==n?1:0;if(!M.Gt)party=false;
-if(d!=key){timers.forEach(clearTimeout);timers=[];M.n=Math.max(1,n);M.to.fill(0);M.L.fill(0);if(!first)M.v=still?0:4;let j=0;o.forEach((v,i)=>{if(v)timers.push(setTimeout(()=>{if(on[i]){M.to[i]=1;go()}},still?0:120+j++*90))});if(M.Gt)M.G=0}
+const o=(dr.dataset.on||'').split(',').filter(Boolean).slice(0,MX).map(Number),n=o.length,d=day()+'|'+n,k=o.filter(Boolean).length,first=!key;M.Pt=n?k/n:0;M.Gt=n&&k==n?1:0;if(first){M.P=M.Pt;M.G=M.Gt}if(!M.Gt)party=false;
+if(d!=key){timers.forEach(clearTimeout);timers=[];M.n=Math.max(1,n);M.to.fill(0);M.L.fill(0);if(!first)M.v=still?0:2;let j=0;o.forEach((v,i)=>{if(v&&first)M.L[i]=M.to[i]=1;else if(v)timers.push(setTimeout(()=>{if(on[i]){M.to[i]=1;go()}},still?0:60+j++*35))});if(M.Gt&&!first)M.G=0}
 else o.forEach((v,i)=>{if(v==on[i])return;if(v){hit=i;note(NOTE[i%NOTE.length]);timers.push(setTimeout(()=>{if(on[i]){M.to[i]=1;M.v+=still?0:2.6;M.F=.9;go()}},still?0:320));if(M.Gt)party=true}else{M.to[i]=0;note(NOTE[i%NOTE.length]/2,0,.1,.35)}});
 key=d;on=o;fr=0;go()}}})();
 const vmini=v=>`<span class="mini ${v>=1?'gold':''}" style="--p:${Math.round(v*100)}"></span>`;
@@ -1264,9 +1271,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a=='day'){date=b.dataset.d==today()?null:b.dataset.d;go('today','',1)}
  else if(a=='sched')setDay(day(),{sched:k});
  else if(a=='tv'){if(k=='cal'){calD=day();calM=''}tv=k;shown='';enter=true;draw(true)}
- else if(a=='habit')setDay(day(),{done:{[id]:!did(day(),id)}});
+ else if(a=='habit'){const d=day(),v=!did(d,id);setDay(d,{done:{[id]:v},...subs(d,id,()=>v)})}
  else if(a=='open'){opened=opened.includes(id)?opened.filter(x=>x!=id):[...opened,id];draw(true)}
- else if(a=='step1')setDay(day(),{sub:{[id]:{[sk(k)]:!sdid(day(),id,k)}}});
+ else if(a=='step1'){const d=day(),v=!sdid(d,id,k),o=subs(d,id,x=>sk(x)==sk(k)?v:sdid(d,id,x));setDay(d,{done:{[id]:Object.values(o.sub[id]).every(Boolean)},...o})}
  else if(a=='sstep'){const e=S.entries[id];if(e)patch('entries/'+id,{sd:{[sk(k)]:!sdone(e,k)}})}else if(a=='wstart')wstart(id||'');else if(a=='wtick')wtick(+b.dataset.e,+b.dataset.n);else if(a=='wmenu'){wm=wm==b.dataset.n?'':b.dataset.n;draw(true)}
  else if(a=='wpick'){const q=[+b.dataset.e,+b.dataset.n],same=cur+''==q+''&&(W.kind!='workout'||wm=='s');cur=same?[-1,-1]:q;if(W.kind=='workout')wm=same?'':'s';document.activeElement?.blur();draw(true)}
  else if(a=='wadj'){const y=curSet();if(!y)return;const n=Math.max(0,Math.round(((num(y[k])||0)+ +b.dataset.n)*100)/100);y[k]=n;$(`w-${k}-${cur[0]}-${cur[1]}`).value=wn(n);wsave(500)}

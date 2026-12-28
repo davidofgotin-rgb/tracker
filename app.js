@@ -219,7 +219,7 @@ let started = false;
 function start() {
   if (started) { status(); return; } started = true;
   try { localStorage.setItem('sheet', '1'); if (localStorage.getItem('cal') == '0') localStorage.removeItem('cal'); } catch {}
-  open(); status(); soon(400);
+  open(); status(); soon(1500); // after the opening, so it stays smooth
 }
 
 // ---- one quiet line at the bottom that says where the data is
