@@ -1,5 +1,5 @@
 // Keeps the whole app on the phone so it opens without internet. The version changes with every build.
-const V = 'lt-1efcf8d47ee3', FILES = ['./', 'app.js', 'manifest.webmanifest', 'archivo-latin.woff2', 'archivo-ext.woff2', 'anton.woff2', 'vinyl-180.png', 'vinyl-192.png', 'vinyl-512.png'];
+const V = 'lt-e0f46ce5727e', FILES = ['./', 'app.js', 'manifest.webmanifest', 'archivo-latin.woff2', 'archivo-ext.woff2', 'anton.woff2', 'vinyl-180.png', 'vinyl-192.png', 'vinyl-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('lt-') && k != V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
